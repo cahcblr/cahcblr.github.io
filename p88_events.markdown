@@ -251,6 +251,9 @@ redirect_from:
         <p class="event-description">{{ talk.description }}</p>
         
         <div class="event-actions">
+          {% if talk.post_url %}
+            <a href="{{ talk.post_url | relative_url }}" class="pill-btn primary-btn">Details & Flyers &rarr;</a>
+          {% endif %}
           {% if talk.html_slides %}
             <a href="{{ talk.html_slides | relative_url }}" class="pill-btn primary-btn" target="_blank">
               {% if talk.html_slides_2 %}Session 1 Slides ↗{% else %}Slides ↗{% endif %}
