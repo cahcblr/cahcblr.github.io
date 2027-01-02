@@ -1,0 +1,12 @@
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+  {% for video in page.videos %}
+  <div>
+    <a href="https://www.youtube.com/watch?v={{ video.id }}" target="_blank" rel="noopener noreferrer">
+      <img src="https://i.ytimg.com/vi/{{ video.id }}/hqdefault.jpg" alt="" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: .6rem;">
+      <strong lang="kn">{{ video.title | escape }}</strong><br>
+      {{ video.caption | escape }}
+    </a>
+    <div class="post-meta">{{ video.date }} · {{ video.duration }} · Watch on YouTube</div>
+  </div>
+  {% endfor %}
+</div>
